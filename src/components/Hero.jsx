@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, MapPin, Users, Award } from 'lucide-react';
+import { ArrowRight, MapPin, Users, Award, Phone, MessageCircle } from 'lucide-react';
 
 const Hero = () => {
   const containerVariants = {
@@ -8,20 +8,33 @@ const Hero = () => {
     visible: {
       opacity: 1,
       transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
+        delayChildren: 0.2,
+        staggerChildren: 0.3
       }
     }
   };
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 50, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
         duration: 0.8,
         ease: "easeOut"
+      }
+    }
+  };
+
+  const floatingVariants = {
+    hidden: { y: 0, opacity: 0 },
+    visible: {
+      y: [-10, 10, -10],
+      opacity: 1,
+      transition: {
+        duration: 3,
+        repeat: Infinity,
+        ease: "easeInOut"
       }
     }
   };
@@ -102,58 +115,90 @@ const Hero = () => {
         animate="visible"
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
       >
-        <motion.div variants={itemVariants} className="mb-6">
-          <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-white text-sm font-medium border border-white/20">
+        <motion.h1
+          variants={itemVariants}
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight px-4"
+        >
+          <span className="block">We craft unforgettable journeys</span>
+          <span className="block">with comfort, care, and convenience</span>
+          <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+            Your Adventure Awaits
+          </span>
+        </motion.h1>
+
+        <motion.div variants={floatingVariants} className="mb-6 sm:mb-8 px-4">
+          <span className="inline-block px-4 py-2 sm:px-6 sm:py-3 bg-white/10 backdrop-blur-md rounded-full text-white text-sm sm:text-lg font-semibold border border-white/30">
             TRAVELLER'S FAVOURITE
           </span>
         </motion.div>
 
-        <motion.h1
-          variants={itemVariants}
-          className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
-        >
-          We craft unforgettable journeys
-          <br />
-          <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
-            with comfort, care, and convenience
-          </span>
-        </motion.h1>
-
         <motion.p
           variants={itemVariants}
-          className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto"
+          className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-4"
         >
           Say Yes To Your Next Adventure with A Team Of Professional Travel Experts
         </motion.p>
 
         <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+          className="mb-6 sm:mb-8 px-4"
+        >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 max-w-md mx-auto">
+            <div className="text-center">
+              <div className="text-2xl sm:text-3xl font-bold text-yellow-400">TA03245</div>
+              <div className="text-xs sm:text-sm text-white/80">Registered with Singapore Tourism Board</div>
+            </div>
+            <div className="hidden sm:block w-px h-8 sm:h-12 bg-white/30"></div>
+            <motion.a
+              href="#about"
+              className="px-4 py-2 sm:px-6 sm:py-3 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-full transition-all duration-300 border border-white/30 text-sm sm:text-base"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Trust Our Experience
+            </motion.a>
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-col gap-3 sm:gap-4 justify-center items-center mb-8 sm:mb-12 px-4"
         >
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full hover:shadow-2xl transition-all duration-300 flex items-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
             onClick={() => window.location.href = '#packages'}
           >
             Explore Packages
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </motion.button>
           
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300"
-            onClick={() => window.location.href = '#contact'}
+            className="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-full hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
+            onClick={() => window.location.href = 'tel:+6594367353'}
           >
-            Contact Us
+            <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
+            Call Now
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
+            onClick={() => window.location.href = 'https://wa.me/+919220253901'}
+          >
+            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+            WhatsApp
           </motion.button>
         </motion.div>
 
         {/* Features */}
         <motion.div
           variants={itemVariants}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto px-4"
         >
           {features.map((feature, index) => (
             <motion.div

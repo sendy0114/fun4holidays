@@ -18,6 +18,7 @@ const Navbar = () => {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Packages', href: '#packages' },
+    { name: 'Gallery', href: '#gallery' },
     { name: 'Contact', href: '#contact' }
   ];
 
@@ -119,13 +120,13 @@ const Navbar = () => {
           }}
           className="md:hidden overflow-hidden"
         >
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white rounded-lg shadow-lg mt-2">
+          <div className="px-2 pt-2 pb-3 sm:px-3 sm:pt-2 sm:pb-4 bg-white rounded-lg shadow-lg mt-2 mx-4 max-w-sm">
             {navItems.map((item) => (
               <motion.a
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-50"
+                className="text-gray-700 hover:text-blue-600 block px-3 py-2 sm:px-4 sm:py-3 rounded-md text-base font-medium hover:bg-gray-50 transition-colors duration-200"
                 whileHover={{ x: 10 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -139,7 +140,7 @@ const Navbar = () => {
                 whileHover={{ scale: 1.1, rotate: 15 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Phone className="w-5 h-5" />
+                <Phone className="w-4 h-4" />
               </motion.a>
               <motion.a
                 href="https://wa.me/+919220253901"
@@ -149,7 +150,7 @@ const Navbar = () => {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-4 h-4" />
               </motion.a>
             </div>
           </div>

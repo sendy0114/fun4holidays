@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Plane, MapPin, Calendar, Users, Shield, Clock, ArrowRight, CheckCircle } from 'lucide-react';
+import ImageWithFallback from './ImageWithFallback';
 
 const Packages = () => {
   const packages = [
@@ -140,7 +141,7 @@ const Packages = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16 px-4"
         >
           {packages.map((pkg) => (
             <motion.div
@@ -155,22 +156,22 @@ const Packages = () => {
               {/* Gradient Background */}
               <div className={`absolute inset-0 bg-gradient-to-br ${pkg.color} opacity-5 group-hover:opacity-10 transition-opacity duration-300`} />
               
-              <div className="relative p-8">
+              <div className="relative p-4 sm:p-6 sm:p-8">
                 {/* Icon */}
                 <motion.div
                   whileHover={{ rotate: 360, scale: 1.1 }}
                   transition={{ duration: 0.6 }}
-                  className={`w-16 h-16 bg-gradient-to-br ${pkg.color} rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg`}
+                  className={`w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br ${pkg.color} rounded-2xl flex items-center justify-center text-white mb-4 sm:mb-6 shadow-lg`}
                 >
                   {pkg.icon}
                 </motion.div>
 
                 {/* Content */}
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{pkg.title}</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">{pkg.description}</p>
+                <h3 className="text-lg sm:text-xl sm:text-2xl font-bold text-gray-900 mb-3">{pkg.title}</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed text-sm sm:text-base">{pkg.description}</p>
 
                 {/* Features */}
-                <div className="space-y-3 mb-6">
+                <div className="space-y-2 sm:space-y-3 mb-6">
                   {pkg.features.map((feature, index) => (
                     <motion.div
                       key={index}
@@ -180,21 +181,21 @@ const Packages = () => {
                       transition={{ delay: index * 0.1 }}
                       className="flex items-center gap-3"
                     >
-                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                      <span className="text-gray-700">{feature}</span>
+                      <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-500 flex-shrink-0" />
+                      <span className="text-gray-700 text-sm sm:text-base">{feature}</span>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* CTA Button */}
                 <motion.button
-                  className={`w-full bg-gradient-to-r ${pkg.color} text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2`}
+                  className={`w-full bg-gradient-to-r ${pkg.color} text-white px-4 py-3 sm:px-6 sm:py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => window.location.href = '#contact'}
                 >
                   Learn More
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </motion.button>
               </div>
             </motion.div>
@@ -206,14 +207,14 @@ const Packages = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-12 sm:mb-16 px-4"
         >
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Popular Singapore Experiences</h3>
-            <p className="text-gray-600">Handpicked tours loved by our travelers</p>
+          <div className="text-center mb-8 sm:mb-12">
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Popular Singapore Experiences</h3>
+            <p className="text-gray-600 text-sm sm:text-base">Handpicked tours loved by our travelers</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {popularDestinations.map((destination, index) => (
               <motion.div
                 key={index}
@@ -228,30 +229,32 @@ const Packages = () => {
                 className="group cursor-pointer"
                 onClick={() => window.location.href = '#contact'}
               >
-                <div className="relative overflow-hidden rounded-2xl shadow-lg">
-                  <img
-                    src={destination.image}
-                    alt={destination.name}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <h4 className="text-xl font-bold mb-1">{destination.name}</h4>
-                    <div className="flex items-center gap-4 text-sm">
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-4 h-4" />
-                        {destination.duration}
-                      </span>
-                      <span className="font-semibold">{destination.price}</span>
+                <div className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                  <div className="relative h-40 sm:h-48 lg:h-56 overflow-hidden">
+                    <ImageWithFallback
+                      src={destination.image}
+                      alt={destination.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 text-white">
+                      <h4 className="text-lg sm:text-xl font-bold mb-1">{destination.name}</h4>
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+                          {destination.duration}
+                        </span>
+                        <span className="font-semibold">{destination.price}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div className="mt-4">
-                  <div className="flex flex-wrap gap-2">
+                <div className="mt-3 sm:mt-4">
+                  <div className="flex flex-wrap gap-1 sm:gap-2">
                     {destination.highlights.map((highlight, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full"
+                        className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-100 text-gray-700 text-xs sm:text-sm rounded-full"
                       >
                         {highlight}
                       </span>
@@ -268,10 +271,10 @@ const Packages = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-8 md:p-12 text-white text-center"
+          className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-6 sm:p-8 md:p-12 text-white text-center px-4"
         >
-          <h3 className="text-2xl md:text-3xl font-bold mb-8">Why Travel With NextGen Tours?</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <h3 className="text-xl sm:text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">Why Travel With NextGen Tours?</h3>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
             {[
               { number: '10K+', label: 'Happy Travelers' },
               { number: '50+', label: 'Tour Packages' },
@@ -286,8 +289,8 @@ const Packages = () => {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.1 }}
               >
-                <div className="text-3xl md:text-4xl font-bold mb-2">{stat.number}</div>
-                <div className="text-sm md:text-base opacity-90">{stat.label}</div>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">{stat.number}</div>
+                <div className="text-sm sm:text-base md:text-lg opacity-90">{stat.label}</div>
               </motion.div>
             ))}
           </div>

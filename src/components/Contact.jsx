@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, MessageCircle, Mail, MapPin, Clock, Send, CheckCircle, Building, Globe } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -60,9 +61,22 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      // Here you would normally send the data to your backend
-      // For now, we'll simulate a successful submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Send email using EmailJS
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        from_phone: formData.phone,
+        message: formData.message,
+        package_type: formData.package,
+        to_email: 'info@nextgentours.net'
+      };
+
+      await emailjs.send(
+        'service_your_service_id', // Replace with your EmailJS service ID
+        'template_your_template_id', // Replace with your EmailJS template ID
+        templateParams,
+        'your_public_key' // Replace with your EmailJS public key
+      );
       
       setIsSubmitted(true);
       setFormData({ name: '', email: '', phone: '', message: '', package: '' });
@@ -72,7 +86,8 @@ const Contact = () => {
         setIsSubmitted(false);
       }, 5000);
     } catch (error) {
-      setSubmitError('Failed to send message. Please try again.');
+      console.error('EmailJS Error:', error);
+      setSubmitError('Failed to send message. Please try again or contact us directly.');
     } finally {
       setIsSubmitting(false);
     }

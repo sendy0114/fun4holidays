@@ -224,28 +224,26 @@ const Vehicles = () => {
                     </div>
                   </div>
 
-                  <div className="flex gap-2 sm:gap-3">
-                    <motion.a
+                  <div className="flex gap-3">
+                    <motion.button
                       href={vehicle.whatsappLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 bg-green-500 text-white px-3 py-2 sm:px-4 sm:py-3 rounded-lg hover:bg-green-600 transition-all duration-200 flex items-center justify-center gap-1 sm:gap-2 font-medium text-xs sm:text-sm"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
+                      className="flex-1 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors duration-200 flex items-center justify-center gap-2"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
                     >
-                      <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4" />
-                      <span className="hidden sm:inline">Enquire Now</span>
-                      <span className="sm:hidden">Enquire</span>
-                    </motion.a>
+                      <MessageCircle className="w-4 h-4" />
+                      Enquire Now
+                    </motion.button>
                     <motion.button
-                      className="flex-1 bg-blue-500 text-white px-3 py-2 sm:px-4 sm:py-3 rounded-lg hover:bg-blue-600 transition-all duration-200 flex items-center justify-center gap-1 sm:gap-2 font-medium text-xs sm:text-sm"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
+                      className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors duration-200 flex items-center justify-center gap-2"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => window.location.href = '#contact'}
                     >
-                      <Phone className="w-3 h-3 sm:w-4 sm:h-4" />
-                      <span className="hidden sm:inline">Call Us</span>
-                      <span className="sm:hidden">Call</span>
+                      <Phone className="w-4 h-4" />
+                      Call Us
                     </motion.button>
                   </div>
                 </div>
@@ -253,6 +251,34 @@ const Vehicles = () => {
             ))}
           </div>
         </motion.div>
+
+        {/* Pricing Display */}
+        <div className="mt-8 bg-white rounded-xl p-6 shadow-lg">
+          <h4 className="text-lg font-semibold text-gray-900 mb-4">Sample Pricing (Dynamic with Currency Converter)</h4>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="text-center p-4 bg-gray-50 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600 price" data-price="45">
+                <span className="amount">S$ 45</span>
+              </div>
+              <div className="text-sm text-gray-600 per-person">Per Adult</div>
+            </div>
+            <div className="text-center p-4 bg-gray-50 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600 price" data-price="700">
+                <span className="amount">S$ 700</span>
+              </div>
+              <div className="text-sm text-gray-600 per-person">Per Day</div>
+            </div>
+            <div className="text-center p-4 bg-gray-50 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600 price" data-price="120">
+                <span className="amount">S$ 120</span>
+              </div>
+              <div className="text-sm text-gray-600 per-person">Per Hour</div>
+            </div>
+          </div>
+          <p className="text-sm text-gray-500 text-center mt-4">
+            Prices automatically convert based on selected currency in top-right corner
+          </p>
+        </div>
 
         {/* 100+ Options Section */}
         <motion.div

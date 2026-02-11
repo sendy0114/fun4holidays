@@ -115,49 +115,73 @@ const Hero = () => {
         animate="visible"
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
       >
-        <motion.h1
-          variants={itemVariants}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight px-4"
-        >
-          <span className="block">We craft unforgettable journeys</span>
-          <span className="block">with comfort, care, and convenience</span>
-          <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
-            Your Adventure Awaits
-          </span>
-        </motion.h1>
-
-        <motion.div variants={floatingVariants} className="mb-6 sm:mb-8 px-4">
-          <span className="inline-block px-4 py-2 sm:px-6 sm:py-3 bg-white/10 backdrop-blur-md rounded-full text-white text-sm sm:text-lg font-semibold border border-white/30">
+        <motion.div variants={itemVariants} className="mb-6">
+          <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-white text-sm font-medium border border-white/20">
             TRAVELLER'S FAVOURITE
           </span>
         </motion.div>
 
+        <motion.h1
+          variants={itemVariants}
+          className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
+          ref={exploreRef}
+        >
+          We craft unforgettable journeys
+          <br />
+          <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+            with comfort, care, and convenience
+          </span>
+        </motion.h1>
+
+        {/* Typewriter Effect */}
+        <motion.div
+          variants={itemVariants}
+          className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto"
+          ref={textRef}
+        >
+          {displayText}
+          {!isTyping && (
+            <motion.span
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.5, repeat: Infinity }}
+              className="inline-block w-2 h-5 bg-white rounded-full ml-2"
+            />
+          )}
+        </motion.div>
+
         <motion.p
           variants={itemVariants}
-          className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-4"
+          className="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto"
         >
-          Say Yes To Your Next Adventure with A Team Of Professional Travel Experts
+          Say Yes To Your Next Adventure with{' '}
+          <span className="font-bold text-yellow-400">A Team Of Professional Travel Experts</span>
         </motion.p>
 
         <motion.div
           variants={itemVariants}
-          className="mb-6 sm:mb-8 px-4"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
         >
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 max-w-md mx-auto">
-            <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-yellow-400">TA03245</div>
-              <div className="text-xs sm:text-sm text-white/80">Registered with Singapore Tourism Board</div>
-            </div>
-            <div className="hidden sm:block w-px h-8 sm:h-12 bg-white/30"></div>
-            <motion.a
-              href="#about"
-              className="px-4 py-2 sm:px-6 sm:py-3 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-full transition-all duration-300 border border-white/30 text-sm sm:text-base"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Trust Our Experience
-            </motion.a>
-          </div>
+          <motion.button
+            variants={itemVariants}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full hover:shadow-2xl transition-all duration-300 flex items-center gap-2"
+            onClick={() => window.location.href = '#vehicles'}
+          >
+            Explore Vehicles
+            <ArrowRight className="w-5 h-5" />
+          </motion.button>
+          
+          <motion.button
+            variants={itemVariants}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300 flex items-center gap-2"
+            onClick={() => window.location.href = '#packages'}
+          >
+            View Packages
+            <MapPin className="w-5 h-5" />
+          </motion.button>
         </motion.div>
 
         <motion.div
@@ -228,8 +252,8 @@ const Hero = () => {
           transition={{ duration: 2, repeat: Infinity }}
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
         >
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-white/50 rounded-full mt-2" />
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center items-center">
+            <div className="w-1 h-3 bg-white rounded-full" />
           </div>
         </motion.div>
       </motion.div>
